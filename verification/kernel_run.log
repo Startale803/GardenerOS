@@ -1,0 +1,74 @@
+make: Entering directory '/tmp/os-lab3-verify/os'
+make[1]: Entering directory '/tmp/os-lab3-verify/user'
+    Finished `release` profile [optimized] target(s) in 0.00s
+src/bin/00hello_world.rs src/bin/01store_fault.rs src/bin/02power.rs src/bin/03fibonacci.rs
+target/riscv64gc-unknown-none-elf/release/00hello_world target/riscv64gc-unknown-none-elf/release/01store_fault target/riscv64gc-unknown-none-elf/release/02power target/riscv64gc-unknown-none-elf/release/03fibonacci
+target/riscv64gc-unknown-none-elf/release/00hello_world.bin target/riscv64gc-unknown-none-elf/release/01store_fault.bin target/riscv64gc-unknown-none-elf/release/02power.bin target/riscv64gc-unknown-none-elf/release/03fibonacci.bin
+make[1]: Leaving directory '/tmp/os-lab3-verify/user'
+cargo build --release
+   Compiling os v0.1.0 (/tmp/os-lab3-verify/os)
+    Finished `release` profile [optimized] target(s) in 0.11s
+rust-objcopy --binary-architecture=riscv64 target/riscv64gc-unknown-none-elf/release/os --strip-all -O binary target/riscv64gc-unknown-none-elf/release/os.bin
+qemu-system-riscv64 -machine virt -nographic -bios ../bootloader/opensbi.bin -device loader,file=target/riscv64gc-unknown-none-elf/release/os.bin,addr=0x80200000
+
+OpenSBI v0.6
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFHIMSU
+Platform Max HARTs     : 8
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 120 KB
+Runtime SBI Version    : 0.2
+
+MIDELEG : 0x0000000000001666
+MEDELEG : 0x0000000000b0b509
+PMP0    : 0x0000000080000000-0x000000008001ffff (A)
+PMP1    : 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+[Kernel] Hello, world!
+[kernel] num_app = 4
+[kernel] app_0 [0x80209030, 0x8020a210)
+[kernel] app_1 [0x8020a210, 0x8020b450)
+[kernel] app_2 [0x8020b450, 0x8020c648)
+[kernel] app_3 [0x8020c648, 0x8020d8b8)
+[kernel] Loading app_0
+Hello, world!
+[kernel] IllegalInstruction in application, core dumped.
+[kernel] Loading app_1
+Into Test store_fault, we will insert an invalid store operation...
+Kernel should kill this application!
+[kernel] PageFault in application, core dumped.
+[kernel] Loading app_2
+3^10000=5079
+3^20000=8202
+3^30000=8824
+3^40000=5750
+3^50000=3824
+3^60000=8516
+3^70000=2510
+3^80000=9379
+3^90000=2621
+3^100000=2749
+Test power OK!
+[kernel] Application exited with code 0
+[kernel] Loading app_3
+=== Custom App: Fibonacci Sequence (first 20 terms) ===
+fib(0) = 0
+fib(4) = 3
+fib(9) = 34
+fib(14) = 377
+fib(19) = 4181
+Sum of first 20 Fibonacci numbers = 10945
+Custom app 03fibonacci OK!
+[kernel] Application exited with code 0
+Panicked at src/batch.rs:77 All applications completed!
+make: Leaving directory '/tmp/os-lab3-verify/os'
+QEMU_EXIT_STATUS=0

@@ -1,0 +1,68 @@
+=== Environment ===
+NAME="openEuler"
+VERSION="24.03 (LTS-SP4)"
+rustc 1.97.0-nightly (f964de49b 2026-05-07)
+cargo 1.97.0-nightly (4f9b52075 2026-05-01)
+qemu-riscv64 version 11.0.0
+QEMU emulator version 11.0.0
+
+=== Build user apps ===
+make: Entering directory '/tmp/os-lab3-verify/user'
+    Finished `release` profile [optimized] target(s) in 0.01s
+src/bin/00hello_world.rs src/bin/01store_fault.rs src/bin/02power.rs src/bin/03fibonacci.rs
+target/riscv64gc-unknown-none-elf/release/00hello_world target/riscv64gc-unknown-none-elf/release/01store_fault target/riscv64gc-unknown-none-elf/release/02power target/riscv64gc-unknown-none-elf/release/03fibonacci
+target/riscv64gc-unknown-none-elf/release/00hello_world.bin target/riscv64gc-unknown-none-elf/release/01store_fault.bin target/riscv64gc-unknown-none-elf/release/02power.bin target/riscv64gc-unknown-none-elf/release/03fibonacci.bin
+make: Leaving directory '/tmp/os-lab3-verify/user'
+
+=== Check user ELF headers (Entry = 0x80400000) ===
+--- 00hello_world ---
+  Machine: EM_RISCV (0xF3)
+  Entry: 0x80400000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+--- 01store_fault ---
+  Machine: EM_RISCV (0xF3)
+  Entry: 0x80400000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+--- 02power ---
+  Machine: EM_RISCV (0xF3)
+  Entry: 0x80400000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+--- 03fibonacci ---
+  Machine: EM_RISCV (0xF3)
+  Entry: 0x80400000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+
+=== Run user apps with qemu-riscv64 ===
+$ qemu-riscv64 00hello_world
+Hello, world!
+/tmp/os-lab3-verify/capture_lab3.sh: line 37:  2868 Illegal instruction     (core dumped) qemu-riscv64 user/target/riscv64gc-unknown-none-elf/release/00hello_world 2>&1
+Exit status: 132
+
+$ qemu-riscv64 02power
+3^10000=5079
+3^20000=8202
+3^30000=8824
+3^40000=5750
+3^50000=3824
+3^60000=8516
+3^70000=2510
+3^80000=9379
+3^90000=2621
+3^100000=2749
+Test power OK!
+Exit status: 0
+
+$ qemu-riscv64 03fibonacci
+=== Custom App: Fibonacci Sequence (first 20 terms) ===
+fib(0) = 0
+fib(4) = 3
+fib(9) = 34
+fib(14) = 377
+fib(19) = 4181
+Sum of first 20 Fibonacci numbers = 10945
+Custom app 03fibonacci OK!
+Exit status: 0
