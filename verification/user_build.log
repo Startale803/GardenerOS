@@ -1,0 +1,22 @@
+=== Environment ===
+rustc 1.97.0-nightly (f964de49b 2026-05-07)
+Python 3.11.6
+QEMU emulator version 11.0.0
+
+=== Build user apps via build.py ===
+make: Entering directory '/tmp/os-lab4-verify/user'
+[build.py] application 00write_a start with address 0x80400000
+[build.py] application 01write_b start with address 0x80420000
+[build.py] application 02write_c start with address 0x80440000
+make: Leaving directory '/tmp/os-lab4-verify/user'
+
+=== Check user ELF entry addresses ===
+00write_a:   Entry: 0x80400000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+01write_b:   Entry: 0x80420000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+02write_c:   Entry: 0x80440000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
