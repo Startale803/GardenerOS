@@ -4,10 +4,13 @@ KERNEL_BIN := $(KERNEL_ELF).bin
 BOOTLOADER ?= ../bootloader/opensbi.bin
 OBJCOPY := rust-objcopy --binary-architecture=riscv64
 
+build_app:
+	@make -C ../user build
+
 build: kernel
 	$(OBJCOPY) $(KERNEL_ELF) --strip-all -O binary $(KERNEL_BIN)
 
-kernel:
+kernel: build_app
 	cargo build --release
 
 run: build
@@ -24,5 +27,6 @@ debug: build
 
 clean:
 	cargo clean
+	make -C ../user clean
 
-.PHONY: build kernel run check disasm debug clean
+.PHONY: build_app build kernel run check disasm debug clean
