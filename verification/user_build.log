@@ -4,19 +4,23 @@ Python 3.11.6
 QEMU emulator version 11.0.0
 
 === Build user apps via build.py ===
-make: Entering directory '/tmp/os-lab4-verify/user'
-[build.py] application 00write_a start with address 0x80400000
-[build.py] application 01write_b start with address 0x80420000
-[build.py] application 02write_c start with address 0x80440000
-make: Leaving directory '/tmp/os-lab4-verify/user'
+make: Entering directory '/tmp/os-lab5-verify/user'
+[build.py] application 00power_3 start with address 0x80400000
+[build.py] application 01power_5 start with address 0x80420000
+[build.py] application 02power_7 start with address 0x80440000
+[build.py] application 03sleep start with address 0x80460000
+make: Leaving directory '/tmp/os-lab5-verify/user'
 
 === Check user ELF entry addresses ===
-00write_a:   Entry: 0x80400000
+00power_3:   Entry: 0x80400000
   ProgramHeaderEntrySize: 56
   SectionHeaderEntrySize: 64
-01write_b:   Entry: 0x80420000
+01power_5:   Entry: 0x80420000
   ProgramHeaderEntrySize: 56
   SectionHeaderEntrySize: 64
-02write_c:   Entry: 0x80440000
+02power_7:   Entry: 0x80440000
+  ProgramHeaderEntrySize: 56
+  SectionHeaderEntrySize: 64
+03sleep:   Entry: 0x80460000
   ProgramHeaderEntrySize: 56
   SectionHeaderEntrySize: 64

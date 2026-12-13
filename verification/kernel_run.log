@@ -1,15 +1,17 @@
-make: Entering directory '/tmp/os-lab4-verify/os'
-make[1]: Entering directory '/tmp/os-lab4-verify/user'
+make: Entering directory '/tmp/os-lab5-verify/os'
+make[1]: Entering directory '/tmp/os-lab5-verify/user'
     Finished `release` profile [optimized] target(s) in 0.00s
-    Finished `release` profile [optimized] target(s) in 0.00s
-    Finished `release` profile [optimized] target(s) in 0.00s
-[build.py] application 00write_a start with address 0x80400000
-[build.py] application 01write_b start with address 0x80420000
-[build.py] application 02write_c start with address 0x80440000
-make[1]: Leaving directory '/tmp/os-lab4-verify/user'
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+[build.py] application 00power_3 start with address 0x80400000
+[build.py] application 01power_5 start with address 0x80420000
+[build.py] application 02power_7 start with address 0x80440000
+[build.py] application 03sleep start with address 0x80460000
+make[1]: Leaving directory '/tmp/os-lab5-verify/user'
 cargo build --release
-   Compiling os v0.1.0 (/tmp/os-lab4-verify/os)
-    Finished `release` profile [optimized] target(s) in 0.11s
+   Compiling os v0.1.0 (/tmp/os-lab5-verify/os)
+    Finished `release` profile [optimized] target(s) in 0.16s
 rust-objcopy --binary-architecture=riscv64 target/riscv64gc-unknown-none-elf/release/os --strip-all -O binary target/riscv64gc-unknown-none-elf/release/os.bin
 qemu-system-riscv64 -machine virt -nographic -bios ../bootloader/opensbi.bin -device loader,file=target/riscv64gc-unknown-none-elf/release/os.bin,addr=0x80200000
 
@@ -36,27 +38,42 @@ MEDELEG : 0x0000000000b0b509
 PMP0    : 0x0000000080000000-0x000000008001ffff (A)
 PMP1    : 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
 [kernel] Hello, world!
-AAAAAAAAAA [1/5]
-BBBBBBBBBB [1/5]
-CCCCCCCCCC [1/5]
-AAAAAAAAAA [2/5]
-BBBBBBBBBB [2/5]
-CCCCCCCCCC [2/5]
-AAAAAAAAAA [3/5]
-BBBBBBBBBB [3/5]
-CCCCCCCCCC [3/5]
-AAAAAAAAAA [4/5]
-BBBBBBBBBB [4/5]
-CCCCCCCCCC [4/5]
-AAAAAAAAAA [5/5]
-BBBBBBBBBB [5/5]
-CCCCCCCCCC [5/5]
-Test write_a OK!
+power_3 [100000/1000000]
+power_3 [200000/1000000]
+power_3 [300000/1000000]
+power_3 [400000/1000000]
+power_3 [500000/1000000]
+power_3 [600000/1000000]
+power_3 [700000/1000000]
+power_3 [800000/1000000]
+power_3 [900000/1000000]
+power_3 [1000000/1000000]
+3^1000000 = 383419790
+Test power_3 OK!
 [kernel] Application exited with code 0
-Test write_b OK!
+power_5 [100000/700000]
+power_5 [200000/700000]
+power_5 [300000/700000]
+power_5 [400000/700000]
+power_7 [100000/800000]
+power_7 [200000/800000]
+power_7 [300000/800000]
+power_7 [400000/800000]
+power_7 [500000/800000]
+power_7 [600000/800000]
+power_7 [700000/800000]
+power_7 [800000/800000]
+7^800000 = 4170234
+Test power_7 OK!
 [kernel] Application exited with code 0
-Test write_c OK!
+power_5 [500000/700000]
+power_5 [600000/700000]
+power_5 [700000/700000]
+5^700000 = 566053500
+Test power_5 OK!
+[kernel] Application exited with code 0
+Test sleep OK!
 [kernel] Application exited with code 0
 Panicked at src/task/mod.rs:90 All applications completed!
-make: Leaving directory '/tmp/os-lab4-verify/os'
+make: Leaving directory '/tmp/os-lab5-verify/os'
 QEMU_EXIT_STATUS=0

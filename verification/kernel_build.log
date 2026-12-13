@@ -1,9 +1,10 @@
-make: Entering directory '/tmp/os-lab4-verify/os'
-make[1]: Entering directory '/tmp/os-lab4-verify/user'
-[build.py] application 00write_a start with address 0x80400000
-[build.py] application 01write_b start with address 0x80420000
-[build.py] application 02write_c start with address 0x80440000
-make[1]: Leaving directory '/tmp/os-lab4-verify/user'
+make: Entering directory '/tmp/os-lab5-verify/os'
+make[1]: Entering directory '/tmp/os-lab5-verify/user'
+[build.py] application 00power_3 start with address 0x80400000
+[build.py] application 01power_5 start with address 0x80420000
+[build.py] application 02power_7 start with address 0x80440000
+[build.py] application 03sleep start with address 0x80460000
+make[1]: Leaving directory '/tmp/os-lab5-verify/user'
 cargo build --release
 rust-objcopy --binary-architecture=riscv64 target/riscv64gc-unknown-none-elf/release/os --strip-all -O binary target/riscv64gc-unknown-none-elf/release/os.bin
 rust-readobj -h target/riscv64gc-unknown-none-elf/release/os
@@ -28,7 +29,7 @@ ElfHeader {
   Version: 1
   Entry: 0x80200000
   ProgramHeaderOffset: 0x40
-  SectionHeaderOffset: 0x31A98
+  SectionHeaderOffset: 0x2FF70
   Flags [ (0x5)
     EF_RISCV_FLOAT_ABI_DOUBLE (0x4)
     EF_RISCV_RVC (0x1)
@@ -40,4 +41,4 @@ ElfHeader {
   SectionHeaderCount: 10
   StringTableSectionIndex: 8
 }
-make: Leaving directory '/tmp/os-lab4-verify/os'
+make: Leaving directory '/tmp/os-lab5-verify/os'
