@@ -1,7 +1,8 @@
-# GardenerOS 实验5：分时多任务与抢占式调度
+# GardenerOS 实验6：内存管理
 
-基于实验4多道程序内核实现分时多任务与基于时钟中断的抢占式调度：
+基于实验5分时多任务内核实现动态堆内存分配与 RISC-V SV39 虚拟内存地址空间管理：
 
-- `os/`：新增 `timer.rs` 与 `sbi::set_timer` 封装时钟读写与定时中断触发，在 `config.rs` 新增 `CLOCK_FREQ`，在 `syscall` 中新增 `sys_get_time`（系统调用号 169），在 `trap/mod.rs` 开启 S 态时钟中断并响应 `SupervisorTimer` 执行抢占切换，在 `main.rs` 初始化中断与首次定时器触发。
-- `user/`：新增 `sys_get_time`/`get_time` 封装，实现 `00power_3`、`01power_5`、`02power_7`（无主动 `yield_` 的计算型任务）与 `03sleep`（基于 `get_time` 休眠 3000 ms）四个测试应用。
+- `os/src/mm/`：基于 `buddy_system_allocator` 实现内核动态堆分配；实现虚拟/物理地址与页号封装（`address.rs`）、栈式物理帧分配与 RAII 回收（`frame_allocator.rs`）、SV39 三级页表与跨空间缓冲区翻译（`page_table.rs`）、内核恒等映射与基于 `xmas-elf` 的用户 ELF 地址空间构建（`memory_set.rs`）。
+- `os/src/trap/`、`os/src/task/`、`os/src/syscall/`：实现跳板机制（`.text.trampoline`）完成地址空间切换、基于 `Vec<TaskControlBlock>` 的任务管理与跨地址空间 `sys_write`。
+- `user/`：所有应用统一链接至虚拟地址 `0x0`，移除 `build.py` 与 `clear_bss`，新增测试应用 `04vm_prime.rs`。
 - `verification/`：容器实测构建日志、ELF 头、`link_app.S` 与 QEMU 运行输出。

@@ -1,17 +1,10 @@
-make: Entering directory '/tmp/os-lab5-verify/os'
-make[1]: Entering directory '/tmp/os-lab5-verify/user'
-    Finished `release` profile [optimized] target(s) in 0.00s
+make: Entering directory '/tmp/os-lab6-verify/os'
+make[1]: Entering directory '/tmp/os-lab6-verify/user'
     Finished `release` profile [optimized] target(s) in 0.01s
-    Finished `release` profile [optimized] target(s) in 0.01s
-    Finished `release` profile [optimized] target(s) in 0.01s
-[build.py] application 00power_3 start with address 0x80400000
-[build.py] application 01power_5 start with address 0x80420000
-[build.py] application 02power_7 start with address 0x80440000
-[build.py] application 03sleep start with address 0x80460000
-make[1]: Leaving directory '/tmp/os-lab5-verify/user'
+make[1]: Leaving directory '/tmp/os-lab6-verify/user'
 cargo build --release
-   Compiling os v0.1.0 (/tmp/os-lab5-verify/os)
-    Finished `release` profile [optimized] target(s) in 0.16s
+   Compiling os v0.1.0 (/tmp/os-lab6-verify/os)
+    Finished `release` profile [optimized] target(s) in 0.38s
 rust-objcopy --binary-architecture=riscv64 target/riscv64gc-unknown-none-elf/release/os --strip-all -O binary target/riscv64gc-unknown-none-elf/release/os.bin
 qemu-system-riscv64 -machine virt -nographic -bios ../bootloader/opensbi.bin -device loader,file=target/riscv64gc-unknown-none-elf/release/os.bin,addr=0x80200000
 
@@ -38,6 +31,32 @@ MEDELEG : 0x0000000000b0b509
 PMP0    : 0x0000000080000000-0x000000008001ffff (A)
 PMP1    : 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
 [kernel] Hello, world!
+heap_test passed!
+last 656 Physical Frames.
+FrameTracker:PPN=0x80570
+FrameTracker:PPN=0x80571
+FrameTracker:PPN=0x80572
+FrameTracker:PPN=0x80573
+FrameTracker:PPN=0x80574
+FrameTracker:PPN=0x80574
+FrameTracker:PPN=0x80573
+FrameTracker:PPN=0x80572
+FrameTracker:PPN=0x80571
+FrameTracker:PPN=0x80570
+frame_allocator_test passed!
+.text [0x80200000, 0x8020a000)
+.rodata [0x8020a000, 0x8020d000)
+.data [0x8020d000, 0x8025f000)
+.bss [0x8025f000, 0x80570000)
+mapping .text section
+mapping .rodata section
+mapping .data section
+mapping .bss section
+mapping physical memory
+[kernel] back to world!
+remap_test passed!
+init TASK_MANAGER
+num_app = 5
 power_3 [100000/1000000]
 power_3 [200000/1000000]
 power_3 [300000/1000000]
@@ -52,9 +71,6 @@ power_3 [1000000/1000000]
 Test power_3 OK!
 [kernel] Application exited with code 0
 power_5 [100000/700000]
-power_5 [200000/700000]
-power_5 [300000/700000]
-power_5 [400000/700000]
 power_7 [100000/800000]
 power_7 [200000/800000]
 power_7 [300000/800000]
@@ -66,14 +82,21 @@ power_7 [800000/800000]
 7^800000 = 4170234
 Test power_7 OK!
 [kernel] Application exited with code 0
+[vm_prime] entry=0x36, stack_var=0x4fa0
+power_5 [200000/700000]
+power_5 [300000/700000]
+power_5 [400000/700000]
 power_5 [500000/700000]
 power_5 [600000/700000]
 power_5 [700000/700000]
 5^700000 = 566053500
 Test power_5 OK!
 [kernel] Application exited with code 0
+[vm_prime] primes <= 2000: count=303, sum=277050
+Test vm_prime OK!
+[kernel] Application exited with code 0
 Test sleep OK!
 [kernel] Application exited with code 0
-Panicked at src/task/mod.rs:90 All applications completed!
-make: Leaving directory '/tmp/os-lab5-verify/os'
+Panicked at src/task/mod.rs:103 All applications completed!
+make: Leaving directory '/tmp/os-lab6-verify/os'
 QEMU_EXIT_STATUS=0
