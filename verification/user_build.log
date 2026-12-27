@@ -1,25 +1,30 @@
-=== Environment ===
-rustc 1.97.0-nightly (f964de49b 2026-05-07)
-cargo 1.97.0-nightly (4f9b52075 2026-05-01)
-QEMU emulator version 11.0.0
-
-=== Build user ELF apps (BASE_ADDRESS = 0x0) ===
-make: Entering directory '/tmp/os-lab6-verify/user'
-make: Leaving directory '/tmp/os-lab6-verify/user'
-
-=== Check user ELF entry addresses ===
-00power_3:   Entry: 0x0
-  ProgramHeaderEntrySize: 56
-  SectionHeaderEntrySize: 64
-01power_5:   Entry: 0x0
-  ProgramHeaderEntrySize: 56
-  SectionHeaderEntrySize: 64
-02power_7:   Entry: 0x0
-  ProgramHeaderEntrySize: 56
-  SectionHeaderEntrySize: 64
-03sleep:   Entry: 0x0
-  ProgramHeaderEntrySize: 56
-  SectionHeaderEntrySize: 64
-04vm_prime:   Entry: 0x0
-  ProgramHeaderEntrySize: 56
-  SectionHeaderEntrySize: 64
+make: Entering directory '/tmp/os-lab7-verify/user'
+    Updating `ustc` index
+     Locking 2 packages to latest Rust 1.97.0-nightly compatible versions
+      Adding buddy_system_allocator v0.6.0 (available: v0.13.0)
+      Adding spin v0.7.2
+   Compiling spin v0.7.2
+   Compiling buddy_system_allocator v0.6.0
+   Compiling user_lib v0.1.0 (/tmp/os-lab7-verify/user)
+    Finished `release` profile [optimized] target(s) in 1.46s
+make: Leaving directory '/tmp/os-lab7-verify/user'
+--- ELF header: initproc ---
+Format: elf64-littleriscv
+Arch: riscv64
+  Entry: 0x0
+--- ELF header: user_shell ---
+Format: elf64-littleriscv
+Arch: riscv64
+  Entry: 0x0
+--- ELF header: forktest ---
+Format: elf64-littleriscv
+Arch: riscv64
+  Entry: 0x0
+--- ELF header: hello_world ---
+Format: elf64-littleriscv
+Arch: riscv64
+  Entry: 0x0
+--- ELF header: 04vm_prime ---
+Format: elf64-littleriscv
+Arch: riscv64
+  Entry: 0x0

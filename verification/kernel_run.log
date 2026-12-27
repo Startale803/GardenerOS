@@ -1,12 +1,3 @@
-make: Entering directory '/tmp/os-lab6-verify/os'
-make[1]: Entering directory '/tmp/os-lab6-verify/user'
-    Finished `release` profile [optimized] target(s) in 0.01s
-make[1]: Leaving directory '/tmp/os-lab6-verify/user'
-cargo build --release
-   Compiling os v0.1.0 (/tmp/os-lab6-verify/os)
-    Finished `release` profile [optimized] target(s) in 0.38s
-rust-objcopy --binary-architecture=riscv64 target/riscv64gc-unknown-none-elf/release/os --strip-all -O binary target/riscv64gc-unknown-none-elf/release/os.bin
-qemu-system-riscv64 -machine virt -nographic -bios ../bootloader/opensbi.bin -device loader,file=target/riscv64gc-unknown-none-elf/release/os.bin,addr=0x80200000
 
 OpenSBI v0.6
    ____                    _____ ____ _____
@@ -32,22 +23,22 @@ PMP0    : 0x0000000080000000-0x000000008001ffff (A)
 PMP1    : 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
 [kernel] Hello, world!
 heap_test passed!
-last 656 Physical Frames.
-FrameTracker:PPN=0x80570
-FrameTracker:PPN=0x80571
-FrameTracker:PPN=0x80572
-FrameTracker:PPN=0x80573
-FrameTracker:PPN=0x80574
-FrameTracker:PPN=0x80574
-FrameTracker:PPN=0x80573
-FrameTracker:PPN=0x80572
-FrameTracker:PPN=0x80571
-FrameTracker:PPN=0x80570
+last 2576 Physical Frames.
+FrameTracker:PPN=0x805f0
+FrameTracker:PPN=0x805f1
+FrameTracker:PPN=0x805f2
+FrameTracker:PPN=0x805f3
+FrameTracker:PPN=0x805f4
+FrameTracker:PPN=0x805f4
+FrameTracker:PPN=0x805f3
+FrameTracker:PPN=0x805f2
+FrameTracker:PPN=0x805f1
+FrameTracker:PPN=0x805f0
 frame_allocator_test passed!
-.text [0x80200000, 0x8020a000)
-.rodata [0x8020a000, 0x8020d000)
-.data [0x8020d000, 0x8025f000)
-.bss [0x8025f000, 0x80570000)
+.text [0x80200000, 0x8020d000)
+.rodata [0x8020d000, 0x80211000)
+.data [0x80211000, 0x802df000)
+.bss [0x802df000, 0x805f0000)
 mapping .text section
 mapping .rodata section
 mapping .data section
@@ -55,48 +46,40 @@ mapping .bss section
 mapping physical memory
 [kernel] back to world!
 remap_test passed!
-init TASK_MANAGER
-num_app = 5
-power_3 [100000/1000000]
-power_3 [200000/1000000]
-power_3 [300000/1000000]
-power_3 [400000/1000000]
-power_3 [500000/1000000]
-power_3 [600000/1000000]
-power_3 [700000/1000000]
-power_3 [800000/1000000]
-power_3 [900000/1000000]
-power_3 [1000000/1000000]
-3^1000000 = 383419790
-Test power_3 OK!
-[kernel] Application exited with code 0
-power_5 [100000/700000]
-power_7 [100000/800000]
-power_7 [200000/800000]
-power_7 [300000/800000]
-power_7 [400000/800000]
-power_7 [500000/800000]
-power_7 [600000/800000]
-power_7 [700000/800000]
-power_7 [800000/800000]
-7^800000 = 4170234
-Test power_7 OK!
-[kernel] Application exited with code 0
-[vm_prime] entry=0x36, stack_var=0x4fa0
-power_5 [200000/700000]
-power_5 [300000/700000]
-power_5 [400000/700000]
-power_5 [500000/700000]
-power_5 [600000/700000]
-power_5 [700000/700000]
-5^700000 = 566053500
-Test power_5 OK!
-[kernel] Application exited with code 0
+/**** APPS ****
+00power_3
+01power_5
+02power_7
+03sleep
+04vm_prime
+forktest
+hello_world
+initproc
+user_shell
+**************/
+Rust user shell
+>> hello_world
+Hello, world from user mode program! pid=2
+Shell: Process 2 exited with code 0
+>> forktest
+forked child pid = 3
+forked child pid = 4
+forked child pid = 5
+forked child pid = 6
+forked child pid = 7
+I am child 0 (pid=3)
+I am child 1 (pid=4)
+I am child 3 (pid=6)
+I am child 4 (pid=7)
+I am child 2 (pid=5)
+forktest pass.
+Shell: Process 2 exited with code 0
+>> 04vm_prime
+[vm_prime] entry=0x7e, stack_var=0xaf90
 [vm_prime] primes <= 2000: count=303, sum=277050
 Test vm_prime OK!
-[kernel] Application exited with code 0
-Test sleep OK!
-[kernel] Application exited with code 0
-Panicked at src/task/mod.rs:103 All applications completed!
-make: Leaving directory '/tmp/os-lab6-verify/os'
-QEMU_EXIT_STATUS=0
+Shell: Process 2 exited with code 0
+>> bad_cmd
+Error when executing!
+Shell: Process 2 exited with code -4
+>> 
